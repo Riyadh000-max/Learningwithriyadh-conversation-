@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English with Fun!</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap');
+        body {
+            font-family: 'Fredoka One', cursive;
+        }
+    </style>
+</head>
+<body class="bg-blue-200 min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+        const vocabulary = {
+            A: [{ word: "Apple", emoji: "🍎" }, { word: "Ant", emoji: "🐜" }, { word: "Astronaut", emoji: "👩‍🚀" }, { word: "Airplane", emoji: "✈️" }, { word: "Alligator", emoji: "🐊" }],
+            B: [{ word: "Ball", emoji: "⚽" }, { word: "Banana", emoji: "🍌" }, { word: "Book", emoji: "📖" }, { word: "Bee", emoji: "🐝" }, { word: "Butterfly", emoji: "🦋" }],
+            C: [{ word: "Cat", emoji: "🐈" }, { word: "Car", emoji: "🚗" }, { word: "Cake", emoji: "🍰" }, { word: "City", emoji: "🏙️" }, { word: "Circle", emoji: "⭕" }],
+            D: [{ word: "Dog", emoji: "🐕" }, { word: "Duck", emoji: "🦆" }, { word: "Door", emoji: "🚪" }, { word: "Donut", emoji: "🍩" }, { word: "Diamond", emoji: "💎" }],
+            E: [{ word: "Elephant", emoji: "🐘" }, { word: "Egg", emoji: "🥚" }, { word: "Earth", emoji: "🌍" }, { word: "Eye", emoji: "👁️" }, { word: "Eagle", emoji: "🦅" }],
+            F: [{ word: "Fish", emoji: "🐟" }, { word: "Flower", emoji: "🌸" }, { word: "Fire", emoji: "🔥" }, { word: "Frog", emoji: "🐸" }, { word: "Fox", emoji: "🦊" }],
+            G: [{ word: "Goat", emoji: "🐐" }, { word: "Grapes", emoji: "🍇" }, { word: "Guitar", emoji: "🎸" }, { word: "Ghost", emoji: "👻" }, { word: "Giraffe", emoji: "🦒" }],
+            H: [{ word: "House", emoji: "🏠" }, { word: "Heart", emoji: "❤️" }, { word: "Hat", emoji: "🎩" }, { word: "Horse", emoji: "🐴" }, { word: "Helicopter", emoji: "🚁" }],
+            I: [{ word: "Ice Cream", emoji: "🍦" }, { word: "Island", emoji: "🏝️" }, { word: "Iguana", emoji: "🦎" }, { word: "Ink", emoji: "🖋️" }, { word: "Igloo", emoji: "🧊" }],
+            J: [{ word: "Juice", emoji: "🧃" }, { word: "Jellyfish", emoji: "🐙" }, { word: "Jacket", emoji: "🧥" }, { word: "Jam", emoji: "🍓" }, { word: "Jet", emoji: "✈️" }],
+            K: [{ word: "Kangaroo", emoji: "🦘" }, { word: "Key", emoji: "🔑" }, { word: "King", emoji: "👑" }, { word: "Kite", emoji: "🪁" }, { word: "Kiwi", emoji: "🥝" }],
+            L: [{ word: "Lion", emoji: "🦁" }, { word: "Lemon", emoji: "🍋" }, { word: "Lamp", emoji: "💡" }, { word: "Leaf", emoji: "🍃" }, { word: "Laptop", emoji: "💻" }],
+            M: [{ word: "Monkey", emoji: "🐒" }, { word: "Moon", emoji: "🌙" }, { word: "Mouse", emoji: "🐭" }, { word: "Mushroom", emoji: "🍄" }, { word: "Map", emoji: "🗺️" }],
+            N: [{ word: "Nose", emoji: "👃" }, { word: "Nest", emoji: "🪺" }, { word: "Net", emoji: "🥅" }, { word: "Notebook", emoji: "📓" }, { word: "Nail", emoji: "💅" }],
+            O: [{ word: "Orange", emoji: "🍊" }, { word: "Octopus", emoji: "🐙" }, { word: "Owl", emoji: "🦉" }, { word: "Ostrich", emoji: "🦩" }, { word: "Onion", emoji: "🧅" }],
+            P: [{ word: "Pig", emoji: "🐷" }, { word: "Pizza", emoji: "🍕" }, { word: "Panda", emoji: "🐼" }, { word: "Penguin", emoji: "🐧" }, { word: "Pencil", emoji: "✏️" }],
+            Q: [{ word: "Queen", emoji: "👸" }, { word: "Question", emoji: "❓" }, { word: "Quilt", emoji: "🛌" }, { word: "Quail", emoji: "🐦" }, { word: "Quiet", emoji: "🤫" }],
+            R: [{ word: "Rabbit", emoji: "🐇" }, { word: "Rainbow", emoji: "🌈" }, { word: "Robot", emoji: "🤖" }, { word: "Rocket", emoji: "🚀" }, { word: "Ring", emoji: "💍" }],
+            S: [{ word: "Sun", emoji: "☀️" }, { word: "Star", emoji: "⭐" }, { word: "Snake", emoji: "🐍" }, { word: "Strawberry", emoji: "🍓" }, { word: "School", emoji: "🏫" }],
+            T: [{ word: "Tiger", emoji: "🐅" }, { word: "Tree", emoji: "🌳" }, { word: "Train", emoji: "🚂" }, { word: "Turtle", emoji: "🐢" }, { word: "Tent", emoji: "⛺" }],
+            U: [{ word: "Umbrella", emoji: "☂️" }, { word: "Unicorn", emoji: "🦄" }, { word: "Underwear", emoji: "🩲" }, { word: "Uniform", emoji: "🥋" }, { word: "Up", emoji: "⬆️" }],
+            V: [{ word: "Volcano", emoji: "🌋" }, { word: "Vampire", emoji: "🧛" }, { word: "Van", emoji: "🚐" }, { word: "Violin", emoji: "🎻" }, { word: "Vase", emoji: "🏺" }],
+            W: [{ word: "Whale", emoji: "🐋" }, { word: "Watermelon", emoji: "🍉" }, { word: "Watch", emoji: "⌚" }, { word: "Wolf", emoji: "🐺" }, { word: "Window", emoji: "🖼️" }],
+            X: [{ word: "X-ray", emoji: "🦴" }, { word: "Xylophone", emoji: "🎼" }, { word: "Xenops", emoji: "🐦" }, { word: "Xerox", emoji: "📠" }, { word: "X-mas Tree", emoji: "🎄" }],
+            Y: [{ word: "Yoyo", emoji: "🪀" }, { word: "Yacht", emoji: "🛥️" }, { word: "Yak", emoji: "🐃" }, { word: "Yarn", emoji: "🧶" }, { word: "Yolk", emoji: "🍳" }],
+            Z: [{ word: "Zebra", emoji: "🦓" }, { word: "Zoo", emoji: "🦁" }, { word: "Zipper", emoji: "🤐" }, { word: "Zombie", emoji: "🧟" }, { word: "Zero", emoji: "0️⃣" }],
+        };
+
+        const conversations = {
+            Home: [
+                { question: "What do you want for breakfast?", options: ["I want cereal.", "I am playing outside."], answer: "I want cereal." },
+                { question: "Can you help me clean your room?", options: ["Yes, I can.", "No, I'm busy."], answer: "Yes, I can." }
+            ],
+            Work: [
+                { question: "Did you finish the report?", options: ["Yes, it's on your desk.", "I'll do it tomorrow."], answer: "Yes, it's on your desk." },
+                { question: "What time is the meeting?", options: ["It's at 2 PM.", "I don't know."], answer: "It's at 2 PM." }
+            ],
+            School: [
+                { question: "What is the capital of France?", options: ["Paris.", "London."], answer: "Paris." },
+                { question: "Can I borrow a pencil?", options: ["Of course, here you go.", "No, I only have one."], answer: "Of course, here you go." }
+            ],
+            Restaurant: [
+                { question: "Here is your menu.", options: ["Thank you.", "I am sleeping."], answer: "Thank you." },
+                { question: "What would you like to drink?", options: ["Water, please.", "I want a toy."], answer: "Water, please." }
+            ],
+            Airport: [
+                { question: "May I see your passport?", options: ["Here it is.", "I lost it."], answer: "Here it is." },
+                { question: "Which way to gate B7?", options: ["It's to the left.", "I'm going to the beach."], answer: "It's to the left." }
+            ]
+        };
+
+        function App() {
+            const [score, setScore] = useState(0);
+            const [view, setView] = useState('alphabet');
+            const [selectedLetter, setSelectedLetter] = useState(null);
+            const [scenario, setScenario] = useState('Home');
+            const [animateScore, setAnimateScore] = useState(false);
+
+            const handleSelectLetter = (letter) => {
+                setSelectedLetter(letter);
+            };
+
+            const handleCorrectAnswer = () => {
+                setScore(score + 10);
+                setAnimateScore(true);
+                setTimeout(() => setAnimateScore(false), 500);
+            };
+
+            return (
+                <div className="container mx-auto p-4 max-w-5xl">
+                    <Header score={score} animate={animateScore} />
+                    <Navbar setView={setView} setSelectedLetter={setSelectedLetter} />
+                    <main className="bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-xl">
+                        {view === 'alphabet' ? (
+                            selectedLetter ? (
+                                <Vocabulary letter={selectedLetter} onCorrect={handleCorrectAnswer} onBack={() => setSelectedLetter(null)} />
+                            ) : (
+                                <Alphabet onSelectLetter={handleSelectLetter} />
+                            )
+                        ) : (
+                            <Conversation scenario={scenario} setScenario={setScenario} onCorrect={handleCorrectAnswer} />
+                        )}
+                    </main>
+                </div>
+            );
+        }
+
+        function Header({ score, animate }) {
+            return (
+                <header className="flex justify-between items-center bg-yellow-400 p-4 rounded-2xl shadow-lg mb-6 border-4 border-white/50">
+                    <h1 className="text-5xl text-white drop-shadow-md">Learn English!</h1>
+                    <div className={`text-3xl text-white bg-green-500 px-6 py-2 rounded-full shadow-inner transition-transform duration-500 ${animate ? 'transform scale-125' : ''}`}>
+                        Score: {score}
+                    </div>
+                </header>
+            );
+        }
+
+        function Navbar({ setView, setSelectedLetter }) {
+            return (
+                <nav className="flex justify-center my-6 gap-6">
+                    <button onClick={() => { setView('alphabet'); setSelectedLetter(null); }} className="bg-pink-400 text-white px-8 py-3 text-2xl rounded-xl shadow-lg transform hover:scale-105 hover:bg-pink-500 transition-all duration-300">Alphabet</button>
+                    <button onClick={() => setView('conversation')} className="bg-indigo-400 text-white px-8 py-3 text-2xl rounded-xl shadow-lg transform hover:scale-105 hover:bg-indigo-500 transition-all duration-300">Conversation</button>
+                </nav>
+            );
+        }
+
+        function Alphabet({ onSelectLetter }) {
+            const speak = (text) => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                speechSynthesis.speak(utterance);
+            };
+
+            return (
+                <div className="grid grid-cols-4 md:grid-cols-6 gap-4">
+                    {alphabet.map(letter => (
+                        <button key={letter} onClick={() => { onSelectLetter(letter); speak(letter); }} className="bg-white text-blue-500 text-4xl p-4 rounded-lg shadow-md hover:bg-blue-100 transition-transform transform hover:scale-110 active:scale-95">
+                            {letter}
+                        </button>
+                    ))}
+                </div>
+            );
+        }
+
+        function Vocabulary({ letter, onCorrect, onBack }) {
+            const words = vocabulary[letter];
+            const [currentWordIndex, setCurrentWordIndex] = useState(0);
+
+            const speak = (text) => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                speechSynthesis.speak(utterance);
+            };
+
+            const handleNextWord = () => {
+                onCorrect();
+                if (currentWordIndex < words.length - 1) {
+                    setCurrentWordIndex(currentWordIndex + 1);
+                } else {
+                    setCurrentWordIndex(0); // Loop back to start
+                }
+            };
+
+            const currentWord = words[currentWordIndex];
+
+            return (
+                <div className="text-center relative">
+                     <button onClick={onBack} className="absolute top-0 left-0 bg-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-400">← Back</button>
+                    <h2 className="text-5xl mb-4 text-gray-700">Letter <span className="font-bold text-blue-500">{letter}</span></h2>
+                    <div className="bg-white p-8 rounded-lg shadow-inner">
+                        <div className="text-9xl mb-4 transition-transform transform hover:scale-125 duration-300 cursor-pointer" onClick={() => speak(currentWord.word)}>{currentWord.emoji}</div>
+                        <div className="text-4xl mb-4 text-gray-800">{currentWord.word}</div>
+                        <button onClick={() => speak(currentWord.word)} className="bg-blue-500 text-white px-6 py-3 rounded-lg text-2xl hover:bg-blue-600 transform hover:scale-105 transition-transform">
+                            Hear Word 🔊
+                        </button>
+                    </div>
+                    <button onClick={handleNextWord} className="mt-6 bg-green-500 text-white px-10 py-4 rounded-lg text-3xl hover:bg-green-600 transform hover:scale-105 transition-transform shadow-lg">
+                        Next Word →
+                    </button>
+                </div>
+            );
+        }
+
+        function Conversation({ scenario, setScenario, onCorrect }) {
+            const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+            const [feedback, setFeedback] = useState(null);
+
+            const speak = (text) => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                speechSynthesis.speak(utterance);
+            };
+
+            const handleAnswer = (option) => {
+                if (feedback) return; // Prevent multiple clicks
+                if (option === conversations[scenario][currentQuestionIndex].answer) {
+                    setFeedback({ type: 'correct', message: 'Correct!' });
+                    onCorrect();
+                    setTimeout(() => {
+                        setFeedback(null);
+                        if (currentQuestionIndex < conversations[scenario].length - 1) {
+                            setCurrentQuestionIndex(currentQuestionIndex + 1);
+                        } else {
+                            setCurrentQuestionIndex(0); // Loop back
+                        }
+                    }, 1500);
+                } else {
+                    setFeedback({ type: 'incorrect', message: 'Try again!' });
+                    setTimeout(() => setFeedback(null), 1500);
+                }
+            };
+
+            const currentQuestion = conversations[scenario][currentQuestionIndex];
+
+            return (
+                <div>
+                    <div className="flex justify-center flex-wrap mb-4 gap-2">
+                        {Object.keys(conversations).map(scen => (
+                            <button key={scen} onClick={() => { setScenario(scen); setCurrentQuestionIndex(0); }} className={`px-5 py-2 text-lg rounded-lg mx-1 transform hover:scale-105 transition-transform ${scenario === scen ? 'bg-yellow-500 text-white shadow-lg' : 'bg-yellow-300 hover:bg-yellow-400'}`}>
+                                {scen}
+                            </button>
+                        ))}
+                    </div>
+                    <div className="bg-white p-8 rounded-lg shadow-inner text-center">
+                        <div className="text-3xl mb-4 text-gray-700">{currentQuestion.question}</div>
+                        <button onClick={() => speak(currentQuestion.question)} className="bg-blue-500 text-white px-4 py-2 rounded-lg mb-6 hover:bg-blue-600">
+                            Hear Question 🔊
+                        </button>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {currentQuestion.options.map(option => (
+                                <button key={option} onClick={() => handleAnswer(option)} className="bg-green-400 text-white p-4 rounded-lg text-xl hover:bg-green-500 transform hover:scale-105 transition-transform disabled:opacity-50" disabled={!!feedback}>
+                                    {option}
+                                </button>
+                            ))}
+                        </div>
+                        {feedback && (
+                            <div className={`mt-4 text-3xl font-bold ${feedback.type === 'correct' ? 'text-green-600 animate-bounce' : 'text-red-500'}`}>
+                                {feedback.message}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
